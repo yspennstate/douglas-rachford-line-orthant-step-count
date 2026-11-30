@@ -1,0 +1,644 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Rp}{\mathbb{R}^n_{+}}
+\newcommand{\Rpp}{\mathbb{R}^n_{++}}
+\setlength{\emergencystretch}{2.5em}
+
+\title[Douglas--Rachford steps for a line and the orthant]{The number of Douglas--Rachford steps for a line and
+the nonnegative orthant}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\date{}
+\subjclass[2020]{90C25, 47H09, 65K05, 52A20}
+\keywords{Douglas--Rachford algorithm, finite termination, nonnegative orthant, condition measure, iteration count}
+
+\raggedbottom
+\begin{document}
+
+\begin{abstract}
+Pe\~na, Vera and Zuluaga proved that the Douglas--Rachford algorithm for a linear subspace $L$ and the nonnegative
+orthant terminates from every strictly positive start when $L$ or its orthogonal complement meets the open orthant.
+They conjectured that the number of steps is controlled by a condition measure. We prove that for a line spanned by a
+vector with positive entries, and for its orthogonal complement, the largest number of steps is exactly
+$\lceil\pi/(2\theta)\rceil-1$, where $\theta$ is the angle between the line and the boundary of the orthant. For a
+line spanned by a vector with entries of both signs, or its orthogonal complement, the largest number of steps lies
+between $\lceil\pi/(2\theta_*)\rceil-1$ and $\lceil\pi/\theta_*\rceil-1$, where $\theta_*$ is the angle between the
+line and the orthant; the upper value is attained for some lines, and the lower one for every line in the plane. The
+proofs reduce the iteration to a scalar recursion and a rotation in a plane.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $L\subseteq\R^n$ be a linear subspace and let $\Rp$ be the nonnegative orthant. The two conic feasibility problems
+\[
+\text{find } x\in L\cap\Rp\setminus\{0\}\qquad\text{and}\qquad\text{find } u\in L^\perp\cap\Rp\setminus\{0\}
+\]
+are the two sides of the Goldman--Tucker alternative for homogeneous linear systems~\cite{GoldmanTucker}. The
+Douglas--Rachford algorithm~\cite{DouglasRachford,LionsMercier} attacks both at once. Write $x=P_Lw$ for the orthogonal
+projection of $w\in\R^n$ onto $L$ and $u=w-x$ for its projection onto $L^\perp$. The reflection of $w$ in $L$ is
+$x-u$, and the reflection of a vector $z$ in $\Rp$ is its coordinatewise absolute value $|z|$. The Douglas--Rachford
+operator averages $w$ with the composition of the two reflections:
+\begin{equation}\label{eq:F}
+F(w)=\tfrac12\bigl(w+|x-u|\bigr)=\tfrac12\bigl(x+u+|x-u|\bigr)=\max(x,u),
+\end{equation}
+where the maximum is taken coordinate by coordinate. The algorithm is the iteration $w_{k+1}=F(w_k)$.
+
+Pe\~na, Vera and Zuluaga~\cite[Theorem~5]{PVZ} proved that from any strictly positive start $w_0\in\Rpp$ this
+iteration identifies the supports of $L\cap\Rp$ and of $L^\perp\cap\Rp$ in finitely many steps, and that it stops
+(reaches a fixed point after finitely many steps) whenever $L$ or $L^\perp$ meets the open orthant $\Rpp$. Their proof
+gives no bound on the number of steps. In their closing section they conjecture that this number depends on ``some
+suitable condition measure of the problem''~\cite[Section~7]{PVZ}. In the plane, Dao, Dressler, Liao and
+Roshchina~\cite{DDLR} showed that the Douglas--Rachford method for two closed convex cones converges in finitely many
+steps, uniformly in the starting point, exactly when its set of fixed points is larger than $\{0\}$; their uniform bound
+comes from a compactness argument on the circle and is not explicit. Earlier finite-convergence results for the
+Douglas--Rachford method under a Slater condition are due to Bauschke, Dao, Noll and Phan~\cite{BDNP}, and for the
+method of partial inverses on systems of linear inequalities to Spingarn~\cite{Spingarn}.
+
+We answer the question of Pe\~na, Vera and Zuluaga for subspaces of dimension or codimension one. For a line with
+positive entries and for its orthogonal complement we prove that the largest number of steps is an explicit function
+of an angle between $L$ and the boundary of the orthant. For a line with entries of both signs and for its orthogonal
+complement we bound the largest number of steps above and below by functions of an angle between $L$ and the orthant,
+and the ratio of the two bounds tends to two as the angle tends to zero. For a start $w_0$ let
+\[
+N(w_0)=\min\{k\ge0: F(w_k)=w_k\},
+\]
+the number of updates made before the first fixed iterate; $N(w_0)=0$ when $w_0$ is already fixed. Once an iterate is
+fixed all later ones equal it, so $N(w_0)$ is the number of steps after which the algorithm stops.
+
+\begin{theoremA}[Lines and hyperplanes with a positive normal]
+Let $n\ge2$, let $l\in\R^n$ be a unit vector with $l_i>0$ for every $i$, and put
+\[
+\mu=\min_i l_i,\qquad \theta=\arcsin\mu,\qquad K=\Bigl\lceil\frac{\pi}{2\theta}\Bigr\rceil-1.
+\]
+For $L=\R l$ and for $L=l^\perp$,
+\[
+\max_{w_0\in\Rpp}N(w_0)=K .
+\]
+The maximum is attained by every start in an explicit two-dimensional sector near the coordinate axis of a smallest
+entry of $l$
+(Theorem~\ref{thm:positive}, proved in Section~\ref{sec:positive}).
+\end{theoremA}
+
+Since $\mu\le n^{-1/2}$, the angle $\theta$ lies in $(0,\pi/4]$ and $K\ge1$. The angle $\theta$ has a simple
+meaning: the distance from the unit vector $l$ to the boundary of $\Rp$ is $\min_il_i=\mu$, so $\theta$ is the angle
+between $l$ and the boundary of the orthant, the largest $\varphi$ such that every unit vector within angle $\varphi$
+of $l$ is nonnegative. This is the kind of quantity used as a condition measure for conic systems, in the spirit of
+Renegar's distance to ill-posedness~\cite{Renegar}. Because $\theta\ge\mu$ and $\theta=\mu+O(\mu^3)$, Theorem~A gives
+$K=\pi/(2\mu)+O(1)$ as $\mu\to0$: the number of steps grows like the reciprocal of the smallest entry of $l$.
+
+\begin{theoremB}[Lines with entries of both signs]
+Let $l\in\R^n$ be a unit vector with a positive and a negative entry, write $l_+=\max(l,0)$ and $l_-=\max(-l,0)$
+coordinatewise, and put
+\[
+\mu_*=\min\bigl(\|l_+\|,\|l_-\|\bigr),\qquad \theta_*=\arcsin\mu_* .
+\]
+For $L=\R l$ and for $L=l^\perp$, every $w_0\in\Rpp$ satisfies
+\[
+N(w_0)\le\Bigl\lceil\frac{\pi}{\theta_*}\Bigr\rceil-1 .
+\]
+This is Theorem~\ref{thm:mixed}, proved in Section~\ref{sec:mixed}.
+\end{theoremB}
+
+Here $\mu_*$ is the smallest distance from a unit vector of $L=\R l$ to $\Rp$, because the nearest nonnegative vector
+to $l$ is $l_+$ and $\|l-l_+\|=\|l_-\|$; so $\theta_*$ is the angle between the line $L$ and the orthant. Theorem~B
+is attained for some lines (Example~\ref{ex:mixed}). In the other direction, the largest count is at least
+$\lceil\pi/(2\theta_*)\rceil-1$ for every such line, with equality in two dimensions (Proposition~\ref{prop:lower}).
+So for mixed-sign lines the angle $\theta_*$ gives the order of the largest count but not its exact value. For a line with entries of one sign and some zero entries, and for direct sums of such pieces
+on disjoint sets of coordinates, Section~\ref{sec:blocks} reduces the count to the two theorems. Subspaces of
+dimension between $2$ and $n-2$ are not covered by these arguments.
+
+The proofs use two facts. First, along a line the iteration acts on the ratios $w_i/l_i$ by an explicit piecewise
+linear map, so its progress is governed by one or two scalar sequences (Lemmas~\ref{lem:ratios}
+and~\ref{lem:mixed}). Second, for a positive line the worst start lives in a two-dimensional plane, on which the
+orthant acts as a quadrant and the iteration is a rotation by $-\theta$ followed by a projection
+(Lemma~\ref{lem:plane} and Figure~\ref{fig:plane}); this gives the exact count.
+
+Section~\ref{sec:prelim} collects basic properties of $F$. Section~\ref{sec:positive} proves Theorem~A,
+Section~\ref{sec:mixed} proves Theorem~B, and Section~\ref{sec:blocks} treats zero entries, direct sums, and starts
+that are not strictly positive. A table of symbols is at the end.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $\R^n$ carries the standard inner product $a\cdot b$ and norm $\|a\|$, inequalities and the operations
+$\max$, $\min$, $|\cdot|$ and $(\cdot)_+=\max(\cdot,0)$ between vectors act coordinate by coordinate, $\Rpp$ is the set
+of vectors with all entries positive, and $e_1,\dots,e_n$ is the standard basis. For a subspace $L$ we keep the
+notation $x=P_Lw$, $u=w-x=P_{L^\perp}w$ and $F(w)=\max(x,u)$ from~\eqref{eq:F}. The identity
+$\tfrac12(a+b+|a-b|)=\max(a,b)$ for real numbers gives the last equality in~\eqref{eq:F}.
+
+\begin{lemma}\label{lem:basic}
+Let $L\subseteq\R^n$ be a subspace.
+\begin{enumerate}
+\item[(a)] If $w\in\Rpp$ then $F(w)\in\Rpp$. Hence every iterate of a strictly positive start is strictly
+positive.
+\item[(b)] The operator $F$ for $L^\perp$ equals the operator $F$ for $L$. Hence the two subspaces produce the same
+iterates and the same counts $N(w_0)$ from every start.
+\item[(c)] A point $w$ is fixed, $F(w)=w$, if and only if $x\ge0$, $u\ge0$ and $x_iu_i=0$ for every $i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Coordinatewise, $\max(x,u)\ge\tfrac12(x+u)=\tfrac12w>0$.
+(b) Replacing $L$ by $L^\perp$ exchanges $x$ and $u$, and $\max(x,u)=\max(u,x)$.
+(c) Since $w=x+u$, the equation $\max(x,u)=x+u$ says $\min(x,u)=0$ in every coordinate, which is the stated
+condition.
+\end{proof}
+
+By (c), at a fixed point $w$ the vector $x$ lies in $L\cap\Rp$, the vector $u$ lies in $L^\perp\cap\Rp$, and their
+supports are disjoint. When $w\in\Rpp$ is fixed the supports cover all coordinates, which is the support partition of
+Goldman and Tucker~\cite{GoldmanTucker} found in~\cite[Theorem~5]{PVZ}.
+
+\section{A line with a positive direction}\label{sec:positive}
+
+In this section $n\ge2$ and $l$ is a unit vector with all entries positive. We write $\mu$, $\theta$ and $K$ as in
+Theorem~A and $L=\R l$. For $w\in\R^n$ we use the ratios and the two scalars
+\[
+r_i=\frac{w_i}{l_i}\quad(1\le i\le n),\qquad t=l\cdot w=\sum_i l_i^2r_i,\qquad M=\max_ir_i .
+\]
+Then $x=P_Lw=t\,l$ and $u=w-t\,l$. When $t>0$ we also put $q=M/t$. Since $\sum_il_i^2=1$, the number $t$ is a
+weighted average of the ratios, so $t\le M$ and $q\ge1$. We write $r_i^+$, $t^+$, $M^+$, $q^+$ for the same
+quantities computed at $F(w)$.
+
+\subsection{The ratio recursion}
+Along a positive line every iterate is described by its ratios to $l$, and one step of the algorithm acts on
+these ratios by an explicit formula. The next lemma records it.
+
+
+\begin{lemma}\label{lem:ratios}
+Let $w\in\R^n$ with $t>0$.
+\begin{enumerate}
+\item[(i)] $r_i^+=t+(r_i-2t)_+$ for every $i$, and $t^+=t+\sum_il_i^2(r_i-2t)_+\ge t$.
+\item[(ii)] $w$ is fixed if and only if $w=t\,l$, that is, if and only if $q=1$.
+\item[(iii)] If $q\le2$ then $F(w)=t\,l$, which is fixed.
+\item[(iv)] If $q>2$ then $M^+=M-t$ and
+\[
+q^+\le f(q),\qquad\text{where}\qquad f(s)=\frac{s-1}{1+\mu^2(s-2)} .
+\]
+Equality holds when the largest ratio is attained at a coordinate $j$ with $l_j=\mu$ and every other ratio is at most
+$2t$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The $i$-th coordinate of $F(w)=\max(t\,l,\,w-t\,l)$ is $l_i\max(t,r_i-t)$ because $l_i>0$, so
+$r_i^+=\max(t,r_i-t)=t+(r_i-2t)_+$. Then $t^+=\sum_il_i^2r_i^+=t+\sum_il_i^2(r_i-2t)_+$.
+
+(ii) If $r_i>2t$ then $r_i^+=r_i-t\neq r_i$; if $r_i\le2t$ then $r_i^+=t$, which equals $r_i$ only when $r_i=t$.
+So $F(w)=w$ exactly when every ratio equals $t$, that is, when $w=t\,l$; and since $t$ is a weighted average of the
+ratios, this happens exactly when $M=t$.
+
+(iii) If $M\le2t$, then by (i) every $r_i^+$ equals $t$, so $F(w)=t\,l$, and $t\,l$ is fixed by (ii).
+
+(iv) The ratio $M>2t$ becomes $M-t$, and every ratio becomes at most $\max(t,M-t)=M-t$, so $M^+=M-t$. A coordinate
+$j$ with $r_j=M$ contributes $l_j^2(M-2t)\ge\mu^2(M-2t)$ to the sum in (i), so $t^+\ge t+\mu^2(M-2t)$. Dividing,
+\[
+q^+=\frac{M-t}{t^+}\le\frac{M-t}{t+\mu^2(M-2t)}=\frac{q-1}{1+\mu^2(q-2)}=f(q).
+\]
+Under the stated condition the sum in (i) has the single term $\mu^2(M-2t)$, so both inequalities are equalities.
+\end{proof}
+
+The function $f$ is increasing on $[2,\infty)$, because
+\[
+f'(s)=\frac{1+\mu^2(s-2)-\mu^2(s-1)}{\bigl(1+\mu^2(s-2)\bigr)^2}=\frac{1-\mu^2}{\bigl(1+\mu^2(s-2)\bigr)^2}>0 .
+\]
+For a strictly positive $w$, the weighted average $t=\sum_il_i^2r_i$ is at least $l_{i_0}^2M\ge\mu^2M$, where $i_0$
+is a coordinate with $r_{i_0}=M$, because all the other terms are positive. Hence
+\begin{equation}\label{eq:q0}
+q\le\mu^{-2}\qquad\text{for every }w\in\Rpp .
+\end{equation}
+
+\subsection{The extremal plane}\label{sec:plane}
+
+The slowest starts lie in one plane: the plane spanned by $l$ and the coordinate vector at which $l$ is smallest. In
+this plane each step is a rotation by $-\theta$ followed by a shrinking, until the point is close enough to $l$ to be
+projected onto it, and this makes the count explicit.
+
+Fix a coordinate $j$ with $l_j=\mu$, and let
+\[
+h=\frac{l-\mu e_j}{\sqrt{1-\mu^2}},\qquad \Pi=\operatorname{span}\{h,e_j\}.
+\]
+The vector $h$ is a unit vector, orthogonal to $e_j$, with $h_j=0$ and $h_i>0$ for $i\ne j$, and
+$l=\cos\theta\,h+\sin\theta\,e_j$. A vector $z=a\,h+b\,e_j$ of $\Pi$ is strictly positive in $\R^n$ exactly when
+$a>0$ and $b>0$, because $h$ and $e_j$ are nonnegative with complementary supports. For the same reason
+$|z|=|a|\,h+|b|\,e_j$, so the reflection in $\Rp$ maps $\Pi$ to itself and acts there as the reflection in the
+quadrant $\{a\ge0,\ b\ge0\}$. We describe a vector of the closed quadrant by polar coordinates,
+$z=\rho(\cos\varphi\,h+\sin\varphi\,e_j)$ with $\rho\ge0$ and $\varphi\in[0,\pi/2]$; the line $L$ is the ray
+$\varphi=\theta$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=3]
+\draw[->] (0,0) -- (1.25,0) node[right] {$h$};
+\draw[->] (0,0) -- (0,1.25) node[above] {$e_j$};
+\draw[thick] (0,0) -- ({1.2*cos(24)},{1.2*sin(24)}) node[right] {$L$};
+\draw[dashed] (0,0) -- ({1.15*cos(48)},{1.15*sin(48)}) node[above right] {$\varphi=2\theta$};
+\foreach \a/\r in {88/1.0,64/0.9135,40/0.8346} { \fill (\a:\r) circle (0.018); }
+\draw[->,shorten >=2pt,shorten <=2pt] (88:1.0) -- (64:0.9135);
+\draw[->,shorten >=2pt,shorten <=2pt] (64:0.9135) -- (40:0.8346);
+\fill ({0.8346*cos(16)*cos(24)},{0.8346*cos(16)*sin(24)}) circle (0.018);
+\draw[->,shorten >=2pt,shorten <=2pt] (40:0.8346) -- ({0.8346*cos(16)*cos(24)},{0.8346*cos(16)*sin(24)});
+\node[left] at (88:1.0) {$w_0$};
+\draw (0.25,0) arc (0:24:0.25); \node at (12:0.32) {$\theta$};
+\end{tikzpicture}
+\caption{The iteration in the plane $\Pi$ for $\theta=24^\circ$. Above the dashed ray $\varphi=2\theta$ each step
+turns the point by $-\theta$ and shrinks it by $\cos\theta$; below it, one step projects onto $L$. Here
+$\lceil\pi/(2\theta)\rceil-1=3$ and a start near $e_j$ uses three steps.}\label{fig:plane}
+\end{figure}
+
+\begin{lemma}\label{lem:plane}
+Let $z=\rho(\cos\varphi\,h+\sin\varphi\,e_j)$ with $\rho>0$ and $\varphi\in[0,\pi/2]$. Then $F(z)\in\Pi$ and
+\[
+F(z)=\begin{cases}
+\rho\cos(\varphi-\theta)\,l, & 0\le\varphi\le2\theta,\\[2pt]
+\rho\cos\theta\,\bigl(\cos(\varphi-\theta)\,h+\sin(\varphi-\theta)\,e_j\bigr), & 2\theta<\varphi\le\pi/2.
+\end{cases}
+\]
+Consequently, if $\theta\le\varphi_0\le\pi/2$, the start $w_0=\cos\varphi_0\,h+\sin\varphi_0\,e_j$ has
+\[
+N(w_0)=\Bigl\lceil\frac{\varphi_0}{\theta}\Bigr\rceil-1 .
+\]
+\end{lemma}
+
+\begin{proof}
+Since $F(z)=\tfrac12\bigl(z+|R_Lz|\bigr)$ with $R_Lz=2P_Lz-z$ the reflection in $L$, and both reflections map $\Pi$
+to itself, $F(z)\in\Pi$. The reflection in the line of angle $\theta$ sends angle $\varphi$ to $2\theta-\varphi$:
+$R_Lz=\rho(\cos(2\theta-\varphi)\,h+\sin(2\theta-\varphi)\,e_j)$.
+
+If $\varphi\le2\theta$, the angle $2\theta-\varphi$ lies in $[0,2\theta]\subseteq[0,\pi/2]$, so $R_Lz$ is in the
+closed quadrant, $|R_Lz|=R_Lz$, and $F(z)=\tfrac12(z+R_Lz)=P_Lz=\rho\cos(\varphi-\theta)\,l$.
+
+If $\varphi>2\theta$, the angle $2\theta-\varphi$ lies in $[2\theta-\pi/2,0)\subseteq[-\pi/2,0)$, so the $h$-component
+of $R_Lz$ is nonnegative and the $e_j$-component is negative. Hence $|R_Lz|=\rho(\cos(\varphi-2\theta)\,h+
+\sin(\varphi-2\theta)\,e_j)$ and
+\[
+F(z)=\frac\rho2\Bigl(\bigl(\cos\varphi+\cos(\varphi-2\theta)\bigr)h+\bigl(\sin\varphi+\sin(\varphi-2\theta)\bigr)e_j\Bigr)
+=\rho\cos\theta\bigl(\cos(\varphi-\theta)\,h+\sin(\varphi-\theta)\,e_j\bigr)
+\]
+by the sum-to-product formulas.
+
+For the count, the iterates stay in the closed quadrant, and while the angle exceeds $2\theta$ each step lowers it by
+exactly $\theta$. Let $m\ge0$ be the least integer with $\varphi_0-m\theta\le2\theta$, that is,
+$m=\max\bigl(0,\lceil\varphi_0/\theta\rceil-2\bigr)$. The iterates $w_0,\dots,w_m$ have angles
+$\varphi_0,\varphi_0-\theta,\dots,\varphi_0-m\theta$, and $w_{m+1}$ lies on $L$, which is fixed by
+Lemma~\ref{lem:ratios}(ii). If $\varphi_0>\theta$ then the angle $\varphi_0-m\theta$ is larger than $\theta$ (for
+$m\ge1$ because $\varphi_0-(m-1)\theta>2\theta$), so $w_m$ is not on $L$, it is not fixed, and $N(w_0)=m+1$. For
+$\varphi_0\in(\theta,2\theta]$ this is $1$, and for $\varphi_0>2\theta$ it is $\lceil\varphi_0/\theta\rceil-1$; both
+agree with the formula. If $\varphi_0=\theta$ then $w_0\in L$ and $N(w_0)=0$, as the formula says.
+\end{proof}
+
+\subsection{The exact count}
+
+\begin{theorem}\label{thm:positive}
+Let $n\ge2$, let $l$ be a unit vector with positive entries, and let $\mu$, $\theta$, $K$ be as in Theorem~A. For
+$L=\R l$ and for $L=l^\perp$:
+\begin{enumerate}
+\item[(a)] $N(w_0)\le K$ for every $w_0\in\Rpp$;
+\item[(b)] $N(w_0)=K$ for every $w_0=\rho(\cos\varphi_0\,h+\sin\varphi_0\,e_j)$ with $\rho>0$ and
+$K\theta<\varphi_0<\pi/2$, where $j$ is any coordinate with $l_j=\mu$ and $h$ is the vector defined in Section~\ref{sec:plane}. These starts are strictly
+positive.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:basic}(b) it is enough to treat $L=\R l$. Since $N$ is unchanged when $w_0$ is multiplied by a
+positive number, we may take $\rho=1$ in (b).
+
+(b) By the definition of $K$, $K<\pi/(2\theta)\le K+1$, so $K\theta<\pi/2$ and the interval in (b) is not empty.
+For $\varphi_0$ in it, $K<\varphi_0/\theta<\pi/(2\theta)\le K+1$, so $\lceil\varphi_0/\theta\rceil=K+1$, and
+Lemma~\ref{lem:plane} gives $N(w_0)=K$. The start has positive $h$- and $e_j$-components, so it lies in $\Rpp$.
+
+(a) Consider the reference start $w^*_0=e_j$, which is the point $\varphi_0=\pi/2$ of $\Pi$. Lemma~\ref{lem:plane}
+applies to it and gives $N(e_j)=\lceil\pi/(2\theta)\rceil-1=K$. Let $t^*_k$, $q^*_k$ be the scalars of its iterates
+$w^*_k$. We claim that $q^*_{k+1}=f(q^*_k)$ whenever $q^*_k>2$. At $k=0$ the ratios are $r_j=1/\mu$ and $r_i=0$
+for $i\ne j$, and $t^*_0=\mu$, so the largest ratio sits at $j$ and the others are at most $2t^*_0$. For $k\ge1$,
+Lemma~\ref{lem:ratios}(i) shows that every ratio $r_i$ with $i\ne j$ equals $t^*_{k-1}$, which is at most $t^*_k$,
+while the ratio at $j$ is the largest. So the equality case of Lemma~\ref{lem:ratios}(iv) applies at every step with
+$q^*_k>2$. Also $q^*_0=\mu^{-2}$.
+
+Let $k^*$ be the first index with $q^*_{k^*}\le2$. For $k<k^*$ we have $q^*_k>2>1$, so $w^*_k$ is not fixed by
+Lemma~\ref{lem:ratios}(ii), and $w^*_{k^*+1}$ is fixed by Lemma~\ref{lem:ratios}(iii). Hence $N(e_j)=k^*$ if
+$q^*_{k^*}=1$ and $N(e_j)=k^*+1$ otherwise.
+
+Now let $w_0\in\Rpp$, with scalars $q_k$. By~\eqref{eq:q0}, $q_0\le\mu^{-2}=q^*_0$. Suppose $q_k\le q^*_k$ for
+some $k<k^*$. If $q_k\le2$, then $w_{k+1}$ is fixed and $N(w_0)\le k+1\le k^*$. Otherwise $2<q_k\le q^*_k$, and
+since $f$ is increasing on $[2,\infty)$,
+\[
+q_{k+1}\le f(q_k)\le f(q^*_k)=q^*_{k+1}.
+\]
+By induction, either $N(w_0)\le k^*$, or $q_{k^*}\le q^*_{k^*}\le2$. In the second case $w_{k^*+1}$ is fixed, so
+$N(w_0)\le k^*+1$; and if $q^*_{k^*}=1$ then $q_{k^*}=1$, so $w_{k^*}$ is already fixed and $N(w_0)\le k^*$. In
+every case $N(w_0)\le N(e_j)=K$.
+\end{proof}
+
+\begin{example}\label{ex:pos}
+Take $n=2$ and $l=(2,1)/\sqrt5$. Then $\mu=1/\sqrt5$, $\theta=\arcsin(1/\sqrt5)\approx0.4636$ (values rounded),
+$\pi/(2\theta)\approx3.388$ and $K=3$. From $w_0=(10^{-3},1)$, close to $e_2$, the quantity $q$ takes the values
+$4.990$, $2.497$, $1.362$ and then $1$:
+\[
+w_0=\bigl(\tfrac1{1000},1\bigr),\quad w_1=\bigl(\tfrac{501}{1250},\tfrac{1999}{2500}\bigr),\quad
+w_2=\bigl(\tfrac{4003}{6250},\tfrac{1498}{3125}\bigr),\quad w_3=\bigl(\tfrac{11002}{15625},\tfrac{5501}{15625}\bigr),
+\]
+and $w_3$ is a multiple of $l$, so $N(w_0)=3$. The first two steps are the rotations of Lemma~\ref{lem:plane}; at
+$w_2$ the value $q\le2$ means the angle is at most $2\theta$, and the third step projects onto $L$.
+\end{example}
+
+\begin{remark}\label{rem:integer}
+When $\pi/(2\theta)$ is an integer $m$, Theorem~\ref{thm:positive} gives $K=m-1$. This happens for $l=(1,1)/\sqrt2$,
+where $\theta=\pi/4$ and $K=1$, and for $l=(1,1,1,1)/2$, where $\theta=\pi/6$ and $K=2$. In these cases the reference
+start $e_j$ reaches the line along the ray $\varphi=2\theta$, and strictly positive starts close to $e_j$ need the same
+number of steps.
+\end{remark}
+
+\section{A line with entries of both signs}\label{sec:mixed}
+
+Now let $l$ be a unit vector with at least one positive and one negative entry, $L=\R l$, and keep the notation
+$x=P_Lw=t\,l$ with $t=l\cdot w$, and $u=w-t\,l$. Replacing $l$ by $-l$ changes neither $L$ nor $\mu_*$, so for a
+start with $l\cdot w_0\ne0$ we orient $l$ so that $t_0=l\cdot w_0>0$. If $t_0=0$, then $x=0$ and $F(w_0)=\max(0,w_0)=
+w_0$ for $w_0\in\Rpp$, so $N(w_0)=0$.
+
+\begin{lemma}\label{lem:mixed}
+Let $w\in\Rpp$ with $t=l\cdot w>0$, and write $r_i=w_i/l_i$ for the coordinates with $l_i>0$. Then
+\begin{enumerate}
+\item[(i)] $F(w)=w-t\,l+(2t\,l-w)_+$;
+\item[(ii)] $t^+=l\cdot F(w)=\sum_{l_i>0}l_i^2\,(2t-r_i)_+$, so $0\le t^+\le\|l_+\|^2\,(2t-m)_+$ where
+$m=\min_{l_i>0}r_i$;
+\item[(iii)] $r_i^+=\max(t,r_i-t)\ge t$ for every $i$ with $l_i>0$;
+\item[(iv)] if $t^+=0$ then $F(w)$ is fixed.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Coordinatewise, $\max(t\,l_i,w_i-t\,l_i)=w_i-t\,l_i+(2t\,l_i-w_i)_+$.
+(ii) Since $l\cdot(w-t\,l)=t-t=0$, part (i) gives $t^+=\sum_il_i(2t\,l_i-w_i)_+$. For $l_i\le0$ the term
+$2t\,l_i-w_i$ is negative, and for $l_i>0$ the term is $l_i^2(2t-r_i)_+$. Each such term is at most
+$l_i^2(2t-m)_+$, and $\sum_{l_i>0}l_i^2=\|l_+\|^2$.
+(iii) As in Lemma~\ref{lem:ratios}(i), for $l_i>0$ the $i$-th coordinate of $F(w)$ is $l_i\max(t,r_i-t)$.
+(iv) $F(w)\in\Rpp$ by Lemma~\ref{lem:basic}(a), and a strictly positive point $v$ with $l\cdot v=0$ is fixed, as
+shown above for $w_0$.
+\end{proof}
+
+\begin{theorem}\label{thm:mixed}
+Let $l$ be a unit vector with entries of both signs, oriented so that $t_0=l\cdot w_0>0$ for a given
+$w_0\in\Rpp$, and let
+\[
+\alpha=\|l_+\|,\qquad \psi=\arccos\alpha=\arcsin\|l_-\| .
+\]
+Then $N(w_0)\le\lceil\pi/\psi\rceil-1$. Since $\|l_-\|\ge\mu_*$, this is at most $\lceil\pi/\theta_*\rceil-1$,
+which proves Theorem~B for $L=\R l$; the case $L=l^\perp$ follows by Lemma~\ref{lem:basic}(b).
+\end{theorem}
+
+\begin{proof}
+Here $0<\alpha<1$ and $0<\psi<\pi/2$. Let $t_k=l\cdot w_k$. By Lemma~\ref{lem:mixed}(ii) and~(iv), $t_k\ge0$
+for all $k$, and $N(w_0)$ is at most the first $k$ with $t_k=0$. So it suffices to show that $t_k=0$ for some
+$k\le\bar k$, where $\bar k=\lceil\pi/\psi\rceil-1$.
+
+\emph{Scalar inequalities.} Let $m_k$ be the smallest ratio $w_{k,i}/l_i$ over the coordinates with $l_i>0$. Then
+$m_0>0$, and $m_k\ge t_{k-1}$ for $k\ge1$ by Lemma~\ref{lem:mixed}(iii). Lemma~\ref{lem:mixed}(ii) then gives, as
+long as the $t$'s involved are positive,
+\begin{equation}\label{eq:trec}
+t_1\le2\alpha^2t_0,\qquad t_{k+1}\le\alpha^2\,(2t_k-t_{k-1})_+\quad(k\ge1).
+\end{equation}
+
+\emph{Comparison sequence.} Let $b_k=\alpha^k\sin((k+1)\psi)/\sin\psi$ for $k\ge0$. Then $b_0=1$,
+$b_1=2\alpha\cos\psi=2\alpha^2$, and the identity $\sin((k+2)\psi)=2\cos\psi\,\sin((k+1)\psi)
+-\sin(k\psi)$ together with $\cos\psi=\alpha$ gives
+\begin{equation}\label{eq:brec}
+b_{k+1}=\alpha^2\,(2b_k-b_{k-1})\qquad(k\ge1).
+\end{equation}
+The number $\bar k=\lceil\pi/\psi\rceil-1$ is the least $k\ge0$ with $(k+1)\psi\ge\pi$, so $b_k>0$ for
+$0\le k<\bar k$ and $b_{\bar k}\le0$. Since $\psi<\pi/2$, we have $\bar k\ge2$.
+
+\emph{Ratio comparison.} Suppose $t_k>0$ for $0\le k<\bar k$; otherwise we are done. For $1\le k<\bar k$ put
+$\rho_k=t_k/t_{k-1}$ and $\beta_k=b_k/b_{k-1}$, both positive. Dividing~\eqref{eq:trec} by $t_k$ and~\eqref{eq:brec}
+by $b_k$ gives, for $1\le k<\bar k$,
+\[
+\rho_{k+1}\le g(\rho_k)_+\ \ (\text{with }\rho_{\bar k}=t_{\bar k}/t_{\bar k-1}),\qquad \beta_{k+1}=g(\beta_k),
+\qquad\text{where } g(s)=\alpha^2\Bigl(2-\frac1s\Bigr).
+\]
+The function $g$ is increasing on $(0,\infty)$, and $\rho_1\le2\alpha^2=\beta_1$. If $\rho_k\le\beta_k$ for some
+$k<\bar k-1$, then $\rho_{k+1}>0$ forces $g(\rho_k)>0$, and $\rho_{k+1}\le g(\rho_k)\le g(\beta_k)=\beta_{k+1}$.
+By induction $\rho_k\le\beta_k$ for $1\le k\le\bar k-1$. At the last step,
+\[
+t_{\bar k}\le t_{\bar k-1}\,g(\rho_{\bar k-1})_+\le t_{\bar k-1}\,g(\beta_{\bar k-1})_+
+=t_{\bar k-1}\Bigl(\frac{b_{\bar k}}{b_{\bar k-1}}\Bigr)_+=0,
+\]
+because $b_{\bar k}\le0<b_{\bar k-1}$. Hence $t_{\bar k}=0$ and $N(w_0)\le\bar k$.
+
+Finally, $\psi=\arcsin\|l_-\|$ and $\|l_-\|\ge\min(\|l_+\|,\|l_-\|)=\mu_*$, so $\psi\ge\theta_*$ and
+$\bar k\le\lceil\pi/\theta_*\rceil-1$.
+\end{proof}
+
+When the iteration stops in Theorem~\ref{thm:mixed}, the fixed iterate $w$ satisfies $l\cdot w=0$, so $w$ is a
+strictly positive vector of $l^\perp$, in line with~\cite[Theorem~5(ii)]{PVZ}: here $L\cap\Rp=\{0\}$ and
+$L^\perp$ meets $\Rpp$.
+
+\begin{example}\label{ex:mixed}
+Let $l=(-9,2,11)/\sqrt{206}$ and $w_0=(\tfrac12,\tfrac92,\tfrac1{23})$. Then $l\cdot w_0>0$,
+$\|l_+\|=\sqrt{125/206}\approx0.779$ and $\|l_-\|=9/\sqrt{206}\approx0.627=\mu_*$, so $\theta_*=\psi\approx
+0.678$, $\pi/\theta_*\approx4.64$ and the bound of Theorem~B is $4$. In exact arithmetic $l\cdot w_k$ is positive for
+$k=0,1,2,3$ and $l\cdot w_4=0$, so $N(w_0)=4$ and the bound is attained.
+\end{example}
+
+The next proposition gives a lower bound of the same order. It rests on a second invariant plane, spanned by the
+positive and the negative parts of $l$.
+
+\begin{proposition}\label{prop:lower}
+Let $n\ge2$, let $l$ be a unit vector with entries of both signs, let $\mu_*$ and $\theta_*$ be as in Theorem~B, and
+let $L=\R l$ or $L=l^\perp$. Then
+\[
+\max_{w_0\in\Rpp}N(w_0)\ \ge\ \Bigl\lceil\frac{\pi}{2\theta_*}\Bigr\rceil-1 ,
+\]
+with equality when $n=2$. Together with Theorem~B, the largest count lies between $\lceil\pi/(2\theta_*)\rceil-1$
+and $\lceil\pi/\theta_*\rceil-1$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:basic}(b) we may take $L=\R l$. Put $\alpha=\|l_+\|$, $\gamma=\|l_-\|$, $\hat l_+=l_+/\alpha$ and
+$\hat l_-=l_-/\gamma$. These are nonnegative unit vectors with disjoint supports, and $l=\alpha\hat l_+-\gamma\hat l_-$. Let $Z$ be the
+set of coordinates with $l_i=0$, and consider
+\[
+w=c\,\hat l_++d\,\hat l_-+z,\qquad c>0,\quad d>0,\quad z_i=1\ (i\in Z),\quad z_i=0\ (i\notin Z),
+\]
+which is a strictly positive vector. Then $t=l\cdot w=c\alpha-d\gamma$, so $x=t\,l=t\alpha\,\hat l_+-t\gamma\,\hat l_-$ and
+$u=w-x=(c-t\alpha)\,\hat l_++(d+t\gamma)\,\hat l_-+z$. Taking the coordinatewise maximum on the supports of $\hat l_+$, of $\hat l_-$ and on $Z$
+separately gives
+\[
+F(w)=\max(t\alpha,\,c-t\alpha)\,\hat l_++\max(-t\gamma,\,d+t\gamma)\,\hat l_-+z .
+\]
+This is exactly one step of the algorithm in $\R^2$ for the unit vector $l'=(\alpha,-\gamma)$ applied to the point
+$(c,d)$: there $t'=c\alpha-d\gamma=t$, $x'=(t\alpha,-t\gamma)$ and $u'=(c-t\alpha,d+t\gamma)$. Hence $w$ is fixed
+exactly when $(c,d)$ is fixed, and the count from $w$ equals the count from $(c,d)$ for the line $\R l'$ in $\R^2$.
+In $\R^2$ the line $\R l'$ is the orthogonal complement of the positive unit vector $(\gamma,\alpha)$, whose smallest
+entry is $\min(\alpha,\gamma)=\mu_*$. By Theorem~\ref{thm:positive}, applied in $\R^2$, the largest count over
+$c,d>0$ is $\lceil\pi/(2\theta_*)\rceil-1$, and it is attained. The corresponding $w$ is strictly positive, which
+proves the inequality. When $n=2$ every strictly positive point is of the form $c\,\hat l_++d\,\hat l_-$, so equality holds.
+\end{proof}
+
+Example~\ref{ex:mixed} and Proposition~\ref{prop:lower} show that for lines with entries of both signs the angle
+$\theta_*$ determines the largest count only within these two values; their ratio tends to two as $\theta_*\to0$.
+In particular no bound of smaller order than $\theta_*^{-1}$ is possible.
+
+\section{Further cases and open questions}\label{sec:blocks}
+Theorems~A and~B and Proposition~\ref{prop:lower} give the number of steps for a line or a hyperplane in terms of
+one angle: exactly for a positive
+line, and between $\lceil\pi/(2\theta_*)\rceil-1$ and $\lceil\pi/\theta_*\rceil-1$ for a line with entries of both
+signs.
+This section collects consequences of the two theorems: lines with zero entries, subspaces that split along a
+partition of the coordinates, starting points outside the open orthant, and what remains open for subspaces of
+higher rank.
+
+\subsection{Zero entries}
+If $l_i=0$, then $x_i=0$ and $u_i=w_i$, so the $i$-th coordinate of a strictly positive iterate never changes, and the
+other coordinates evolve as for the line spanned by $l$ with the $i$-th coordinate deleted. So zero entries can be
+removed before applying Theorems~A and~B. If only one entry of $l$ is nonzero, every strictly positive point is fixed:
+then $x=w_ie_i$ and $u$ is $w$ with the $i$-th coordinate set to zero, both nonnegative with disjoint supports, so
+Lemma~\ref{lem:basic}(c) applies.
+
+\subsection{Direct sums}
+Suppose the coordinates are split into disjoint sets $I_1,\dots,I_p$ and $L=L_1\oplus\dots\oplus L_p$ with $L_s$ a
+subspace of the coordinate subspace $\R^{I_s}$. Then $P_L$ acts on each block separately, so $F$ does too, and the
+count from $w_0$ is the largest of the counts of its blocks. The largest count over $\Rpp$ is therefore the largest of
+the block maxima, obtained by choosing a worst start in each block. In particular the maximum is known exactly when
+every block is a positive line, the orthogonal complement of one inside its block, all of $\R^{I_s}$, or $\{0\}$ (the
+last two give count $0$), and it is bounded by Theorem~B when some blocks are mixed-sign lines or their complements.
+
+\subsection{Starts that are not strictly positive}
+Pe\~na, Vera and Zuluaga start from $\Rpp$, and so do Theorems~A and~B. For a positive line one can say a little more.
+If $l\cdot w_0>0$ but $w_0$ has negative or zero entries, then by Lemma~\ref{lem:ratios}(i) every ratio of $w_1$ is
+at least $l\cdot w_0>0$, so $w_1\in\Rpp$ and Theorem~\ref{thm:positive} gives $N(w_0)\le K+1$. This is attained:
+take $w_0$ with a large entry $R$ at a coordinate $j$ with $l_j=\mu$ and equal negative entries elsewhere, chosen so
+that $l\cdot w_0=\varepsilon$ is a small positive number. Then the other ratios of $w_1$ equal $\varepsilon$, so
+$w_1$ lies in the plane $\Pi$ at an angle that tends to $\pi/2$ as $\varepsilon\to0$, and $N(w_1)=K$ by
+Theorem~\ref{thm:positive}(b) once $\varepsilon$ is small. Starts with $l\cdot w_0\le0$ are not treated here.
+
+\subsection{Higher rank}
+For a subspace $L$ of dimension between $2$ and $n-2$ that does not split as above, the ratio recursion of
+Lemma~\ref{lem:ratios} is no longer available, and we do not know whether the largest count over $\Rpp$ is bounded by
+a function of an angle between $L$ and the boundary of the orthant, as Theorem~A shows for lines.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI
+agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside
+the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs,
+failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's
+work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain
+repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+Codex agents (OpenAI, GPT-6.2) proposed Theorems~A and~B with sketches of proofs. Claude Opus~5.5 (Anthropic) checked
+these arguments, wrote the proofs in the form given here, proved Proposition~\ref{prop:lower}, and wrote the
+supplementary script and the text. The author directed
+the work and is responsible for its content.
+
+\section*{Code and data availability}
+The script \texttt{dr\_count\_check.py} runs the iteration in exact rational arithmetic for rational directions $l$
+and checks the statements on random instances in dimensions $2$ to $6$. For Theorem~\ref{thm:positive} it makes
+9{,}568 runs: no count exceeds $K$, and all 598 starts near $e_j$ attain $K$. It also checks the cases of
+Remark~\ref{rem:integer}. For the bound $K+1$ of Section~\ref{sec:blocks} it makes 1{,}708 runs, and all 200
+constructed starts attain it. For Theorem~\ref{thm:mixed} it makes 4{,}455 runs; no count exceeds the bound, and the
+largest ratio of count to bound is $1$. For Proposition~\ref{prop:lower} it makes 165 runs with starts in the plane
+spanned by $l_+$ and $l_-$, and every count equals $\lceil\pi/(2\theta_*)\rceil-1$. Finally it repeats
+Examples~\ref{ex:pos} and~\ref{ex:mixed} step by step. Its output is \texttt{dr\_count\_check.out}. The script is a check and is not used in the
+proofs. Both files are in the repository
+\begin{center}
+\small\url{https://github.com/yspennstate/douglas-rachford-line-orthant-step-count/tree/v1.0}
+\end{center}
+No other data were generated or analysed.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+Each symbol is listed with its meaning and the place where it is defined.
+
+\medskip
+\begin{center}
+\small
+\begin{tabular}{p{0.24\textwidth}p{0.68\textwidth}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$\Rp$, $\Rpp$ & nonnegative orthant; vectors with all entries positive (Section~\ref{sec:prelim})\\
+$L$, $L^\perp$, $P_L$ & a linear subspace, its orthogonal complement, orthogonal projection onto $L$ (Section~\ref{sec:intro})\\
+$x$, $u$ & $x=P_Lw$ and $u=w-x$ (Section~\ref{sec:intro})\\
+$F$ & Douglas--Rachford operator, $F(w)=\max(x,u)$, equation~\eqref{eq:F}\\
+$w_k$ & iterates, $w_{k+1}=F(w_k)$ (Section~\ref{sec:intro})\\
+$N(w_0)$ & number of updates before the first fixed iterate (Section~\ref{sec:intro})\\
+$l$ & unit vector spanning the line $L=\R l$ (Section~\ref{sec:intro})\\
+$\mu$, $\theta$, $K$ & $\min_il_i$, $\arcsin\mu$, $\lceil\pi/(2\theta)\rceil-1$ for positive $l$ (Theorem~A)\\
+$l_+$, $l_-$ & $\max(l,0)$ and $\max(-l,0)$ coordinatewise (Theorem~B)\\
+$\mu_*$, $\theta_*$ & $\min(\|l_+\|,\|l_-\|)$ and $\arcsin\mu_*$ (Theorem~B)\\
+$r_i$, $t$, $M$, $q$ & ratios $w_i/l_i$, $t=l\cdot w$, $M=\max_ir_i$, $q=M/t$ (Section~\ref{sec:positive})\\
+$r_i^+$, $t^+$, $M^+$, $q^+$ & the same quantities at $F(w)$ (Section~\ref{sec:positive})\\
+$f$ & $f(s)=(s-1)/(1+\mu^2(s-2))$ (Lemma~\ref{lem:ratios})\\
+$j$, $h$, $\Pi$ & a coordinate with $l_j=\mu$, $h=(l-\mu e_j)/\sqrt{1-\mu^2}$, $\Pi=\operatorname{span}\{h,e_j\}$ (Section~\ref{sec:plane})\\
+$a$, $b$ & coordinates of a vector $a\,h+b\,e_j$ of $\Pi$ (Section~\ref{sec:plane})\\
+$\rho$, $\varphi$ & polar coordinates in $\Pi$ with respect to $h$ and $e_j$ (Lemma~\ref{lem:plane})\\
+$w^*_k$, $t^*_k$, $q^*_k$, $k^*$ & iterates of the reference start $e_j$, their scalars, and the first $k$ with
+$q^*_k\le2$ (proof of Theorem~\ref{thm:positive})\\
+$\alpha$, $\psi$ & $\|l_+\|$ and $\arccos\alpha$ for oriented mixed-sign $l$ (Theorem~\ref{thm:mixed})\\
+$m_k$ & smallest ratio over coordinates with $l_i>0$ (proof of Theorem~\ref{thm:mixed})\\
+$b_k$, $\bar k$ & comparison sequence $\alpha^k\sin((k+1)\psi)/\sin\psi$ and $\lceil\pi/\psi\rceil-1$ (proof of Theorem~\ref{thm:mixed})\\
+$\rho_k$, $\beta_k$, $g$ & $t_k/t_{k-1}$, $b_k/b_{k-1}$, $g(s)=\alpha^2(2-1/s)$ (proof of Theorem~\ref{thm:mixed})\\
+$I_s$, $L_s$ & blocks of coordinates and the pieces of a direct sum (Section~\ref{sec:blocks})\\
+$\hat l_\pm$, $\gamma$, $Z$, $c$, $d$ & $l_\pm/\|l_\pm\|$, $\|l_-\|$, the coordinates with $l_i=0$, and the
+coefficients of a start in the plane spanned by $l_+$ and $l_-$ (proof of Proposition~\ref{prop:lower})\\
+$\varepsilon$, $R$ & parameters of the start that attains $K+1$ (Section~\ref{sec:blocks})\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{BDNP} H.~H. Bauschke, M.~N. Dao, D.~Noll and H.~M. Phan, \emph{On Slater's condition and finite convergence
+of the Douglas--Rachford algorithm for solving convex feasibility problems in Euclidean spaces}, J. Global Optim.
+\textbf{65} (2016), 329--349.
+\bibitem{DDLR} M.~N. Dao, M.~Dressler, H.~Liao and V.~Roshchina, \emph{Douglas--Rachford is the best projection
+method}, preprint, arXiv:2310.17077, 2023.
+\bibitem{DouglasRachford} J.~Douglas and H.~H. Rachford, \emph{On the numerical solution of heat conduction problems
+in two and three space variables}, Trans. Amer. Math. Soc. \textbf{82} (1956), 421--439.
+\bibitem{GoldmanTucker} A.~J. Goldman and A.~W. Tucker, \emph{Theory of linear programming}, in: Linear Inequalities
+and Related Systems, Ann. of Math. Stud. \textbf{38}, Princeton Univ. Press, 1956, 53--97.
+\bibitem{LionsMercier} P.-L. Lions and B.~Mercier, \emph{Splitting algorithms for the sum of two nonlinear
+operators}, SIAM J. Numer. Anal. \textbf{16} (1979), 964--979.
+\bibitem{PVZ} J.~Pe\~na, J.~C. Vera and L.~F. Zuluaga, \emph{Linear convergence of the Douglas--Rachford algorithm
+via a generic error bound condition}, preprint, arXiv:2111.06071, 2021.
+\bibitem{Renegar} J.~Renegar, \emph{Linear programming, complexity theory and elementary functional analysis}, Math.
+Program. \textbf{70} (1995), 279--351.
+\bibitem{Spingarn} J.~E. Spingarn, \emph{A primal-dual projection method for solving systems of linear inequalities},
+Linear Algebra Appl. \textbf{65} (1985), 45--62.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}
