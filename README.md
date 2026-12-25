@@ -1,5 +1,7 @@
 # The number of Douglas-Rachford steps for a line and the nonnegative orthant
 
+Zenodo: [doi:10.5281/zenodo.24708161](https://doi.org/10.5281/zenodo.24708161) (all versions).
+
 Yitzchak Shmalo
 
 Peña, Vera and Zuluaga proved that the Douglas-Rachford algorithm for a linear subspace L and the nonnegative orthant
