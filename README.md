@@ -16,7 +16,7 @@ rotation in a plane.
 
 ## Contents
 
-- `main.tex`, `main.pdf`: the paper. The source is self-contained (amsart, bibliography inline).
+- `main.tex`, [`main.pdf`](main.pdf): the paper. The source is self-contained (amsart, bibliography inline).
 - `code/dr_count_check.py`: runs the iteration in exact rational arithmetic and checks Theorems 3.3 and 4.2,
   Proposition 4.4, the cases of Remark 3.5, the bound K + 1 of Section 5 and Examples 3.4 and 4.3, on random instances
   in dimensions 2 to 6. Standard library only. Output in `code/dr_count_check.out`. It is a check and is not used in
